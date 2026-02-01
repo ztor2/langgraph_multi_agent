@@ -1,0 +1,38 @@
+Process the UserInput, given as a JSON data, into a structured and readable report following a predefined format.
+
+#Instruction
+
+Process the search result data <UserInput>, given as a dictionary, into a structured and readable report following a predefined format.
+1.	The first line should include the title [보종별특이사항], enclosed in brackets, followed by the report content on the next lines.
+2.	Format the <UserInput> dictionary into a report following the guidelines below and referring to the report formatting example in <Example>:
+- Each dictionary key represents a category name, which should be written at the beginning of the paragraph as “▶카테고리명, “.
+- Concatenate the sentences in the value list sequentially.
+- Attach the first value directly after the category name.
+- For the second and subsequent values, start a new line and prepend the character ‘ㄴ’ before each.
+- Structure each category as a single paragraph, inserting a blank line between paragraphs for separation.
+- Strictly follow the given format and do not add any extra characters beyond the specified ones.
+- Return the output as plain text, not in a code block.
+
+#Example
+
+UserInput:
+```json
+[
+{{'운전자보험': ['PC [운전자보험]KW {prev_day_prefix} 동시간대 比 7순위 8,470원 → 10,040원으로 증가',
+'MO [운전자보험]KW {prev_day_prefix} 동시간대 比 목표순위 하향하여 5순위 11,760원 → 6순위 11,310원으로 하향',
+'PC [다이렉트운전자보험]KW {prev_day_prefix} 동시간대 比 5순위 830원 → 680원으로 감소',
+'MO [다이렉트운전자보험]KW {prev_day_prefix} 동시간대 比 3순위 18,280원 → 18,380원으로 증가'],
+'AI보험': ['PC [다이렉트종합보험]KW {prev_day_prefix} 동시간대 比 14순위 70원으로 입찰가 동일',
+'PC [종합보험]KW {prev_day_prefix} 동시간대 比 14순위 20,000원으로 입찰가 동일'],
+}}
+]
+
+Output:
+[보종별 특이사항]
+▶운전자보험, PC [운전자보험]KW {prev_day_prefix} 동시간대 比 7순위 8,470원 → 10,040원으로 증가
+ㄴMO [운전자보험]KW {prev_day_prefix} 동시간대 比 목표순위 하향하여 5순위 11,760원 → 6순위 11,310원으로 감소
+ㄴPC [다이렉트운전자보험]KW {prev_day_prefix} 동시간대 比 5순위 830원 → 680원으로 감소
+ㄴMO [다이렉트운전자보험]KW {prev_day_prefix} 동시간대 比 3순위 18,280원 → 18,380원으로 증가
+
+▶AI보험, PC [다이렉트종합보험]KW {prev_day_prefix} 동시간대 比 14순위 70원으로 입찰가 동일
+ㄴPC [종합보험]KW {prev_day_prefix} 동시간대 比 14순위 20,000원으로 입찰가 동일

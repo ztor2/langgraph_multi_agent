@@ -1,0 +1,25 @@
+# .pre-commit-config.yaml
+# git commit hook 기능을 쉽게 활용하기 위한 pre-commit 패키지 환경설정 파일입니다.
+# 이 파일은 commit 전에 해야 하는 동작을 위한 패키지를 정의하고 있습니다.
+#
+# 사용 방법:
+# commit hook 적용: poetry run pre-commit install
+#
+# commit hook 해제: poetry run pre-commit uninstall
+
+
+repos:
+-   repo: https://github.com/psf/black
+    rev: 25.1.0
+    hooks:
+    -   id: black
+        language_version: python3
+        args: ['--line-length', '120']
+        stages: [commit]
+
+-   repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+    -   id: isort
+        args: ['--profile', 'black', '--line-length', '120']
+        stages: [commit]

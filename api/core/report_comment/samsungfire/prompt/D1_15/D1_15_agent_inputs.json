@@ -1,0 +1,310 @@
+{
+    "운전자보험": [
+        {
+            "device": "PC",
+            "keyword": "운전자보험",
+            "keyword_id": "nkw-a001-01-000002728198989",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "운전자보험",
+            "keyword_id": "nkw-a001-01-000000860503091",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "다이렉트운전자보험",
+            "keyword_id": "nkw-a001-01-000002728198992",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "다이렉트운전자보험",
+            "keyword_id": "nkw-a001-01-000001154351960",
+            "status": "TRUE"
+        }
+    ],
+    "실비보험": [
+        {
+            "device": "PC",
+            "keyword": "실비보험",
+            "keyword_id": "nkw-a001-01-000000760429682",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "실비보험",
+            "keyword_id": "nkw-a001-01-000001154351987",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "실손보험",
+            "keyword_id": "nkw-a001-01-000001613739184",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "실손보험",
+            "keyword_id": "nkw-a001-01-000001613717810",
+            "status": "TRUE"
+        }
+    ],
+    "유병자실비보험": [
+        {
+            "device": "PC",
+            "keyword": "유병자실비보험",
+            "keyword_id": "nkw-a001-01-000002715965604",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "유병자실비보험",
+            "keyword_id": "nkw-a001-01-000002593865026",
+            "status": "TRUE"
+        }
+    ],
+    "치아보험": [
+        {
+            "device": "PC",
+            "keyword": "치아보험",
+            "keyword_id": "nkw-a001-01-000001073145709",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "치아보험",
+            "keyword_id": "nkw-a001-01-000001073092804",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "치과보험",
+            "keyword_id": "nkw-a001-01-000001073145727",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "치과보험",
+            "keyword_id": "nkw-a001-01-000001073092820",
+            "status": "TRUE"
+        }
+    ],
+    "주택화재보험": [
+        {
+            "device": "PC",
+            "keyword": "주택화재보험",
+            "keyword_id": "nkw-m001-01-000001849410416",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "주택화재보험",
+            "keyword_id": "nkw-a001-01-000000860498682",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "화재보험",
+            "keyword_id": "nkw-a001-01-000006936247533",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "화재보험",
+            "keyword_id": "nkw-a001-01-000004977128845",
+            "status": "TRUE"
+        }
+    ],
+    "자녀보험": [
+        {
+            "device": "PC",
+            "keyword": "어린이보험",
+            "keyword_id": "nkw-a001-01-000006286370866",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "어린이보험",
+            "keyword_id": "nkw-a001-01-000000860493597",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "태아보험",
+            "keyword_id": "nkw-a001-01-000006314280632",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "태아보험",
+            "keyword_id": "nkw-a001-01-000000860494433",
+            "status": "TRUE"
+        }
+    ],
+    "암보험": [
+        {
+            "device": "PC",
+            "keyword": "암보험",
+            "keyword_id": "nkw-m001-01-000001849410344",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "암보험",
+            "keyword_id": "nkw-a001-01-000000860493304",
+            "status": "TRUE"
+        }
+    ],
+    "사업장화재보험": [
+        {
+            "device": "PC",
+            "keyword": "상가화재보험",
+            "keyword_id": "nkw-a001-01-000004797644687",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "상가화재보험",
+            "keyword_id": "nkw-a001-01-000004742249187",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "사업장화재보험",
+            "keyword_id": "nkw-a001-01-000004797644689",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "사업장화재보험",
+            "keyword_id": "nkw-a001-01-000004742249185",
+            "status": "TRUE"
+        }
+    ],
+    "유병자간편보험": [
+        {
+            "device": "PC",
+            "keyword": "유병자암보험",
+            "keyword_id": "nkw-a001-01-000005630281022",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "유병자보험",
+            "keyword_id": "nkw-a001-01-000005630281012",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "유병자실비보험",
+            "keyword_id": "nkw-a001-01-000005630281011",
+            "status": "TRUE"
+        }
+    ],
+    "펫보험": [
+        {
+            "device": "PC",
+            "keyword": "강아지보험",
+            "keyword_id": "nkw-a001-01-000004796453848",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "강아지보험",
+            "keyword_id": "nkw-a001-01-000004796681249",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "펫보험",
+            "keyword_id": "nkw-a001-01-000004796453844",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "펫보험",
+            "keyword_id": "nkw-a001-01-000004796681244",
+            "status": "TRUE"
+        }
+    ],
+    "오토바이운전자보험": [
+        {
+            "device": "PC",
+            "keyword": "오토바이보험",
+            "keyword_id": "nkw-a001-01-000006573505648",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "오토바이보험",
+            "keyword_id": "nkw-a001-01-000006573511531",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "이륜차보험",
+            "keyword_id": "nkw-a001-01-000006573507383",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "이륜차보험",
+            "keyword_id": "nkw-a001-01-000006573511533",
+            "status": "TRUE"
+        }
+    ],
+    "해외여행보험": [
+        {
+            "device": "PC",
+            "keyword": "여행자보험",
+            "keyword_id": "nkw-a001-01-000004689671317",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "여행자보험",
+            "keyword_id": "nkw-a001-01-000004689671338",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "해외여행자보험",
+            "keyword_id": "nkw-a001-01-000004689671320",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "해외여행자보험",
+            "keyword_id": "nkw-a001-01-000004689671340",
+            "status": "TRUE"
+        }
+    ],
+    "해외유학보험": [
+        {
+            "device": "PC",
+            "keyword": "유학생보험",
+            "keyword_id": "nkw-a001-01-000004689671290",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "유학생보험",
+            "keyword_id": "nkw-a001-01-000004689671451",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "해외장기체류보험",
+            "keyword_id": "nkw-a001-01-000003021548062",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "해외장기체류보험",
+            "keyword_id": "nkw-a001-01-000003021548554",
+            "status": "TRUE"
+        }
+    ]
+}

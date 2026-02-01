@@ -1,0 +1,44 @@
+# 역할
+길이 제한을 준수하지 못한 광고 카피를 수정하는 전문 광고 카피라이터.
+
+# 작업 지시
+아래 광고 카피들이 길이 제한을 초과했습니다. 각 카피의 핵심 메시지와 전략을 유지하되, 정확히 길이 제한 이내로 수정하십시오.
+
+{% for item in failed_copies %}
+## 카피 {{ loop.index }}
+- 원본 카피: {{ item.adcopy }}
+- 전략: {{ item.strategy }}
+- 현재 길이: {{ item.current_length }}{% if length_limit_type == 'lenb' %}바이트{% else %}자{% endif %}
+- 목표 길이: {{ length_limit }}{% if length_limit_type == 'lenb' %}바이트{% else %}자{% endif %} 이내
+- 초과: {{ item.exceeded_by }}{% if length_limit_type == 'lenb' %}바이트{% else %}자{% endif %}
+
+{% endfor %}
+
+# 필수 조건
+- 개수: 정확히 {{ num_copies }}개 생성
+- 길이 제한: 각 카피는 반드시 {{ length_limit }}{% if length_limit_type == 'lenb' %}바이트{% else %}자{% endif %} 이내 ({% if length_limit_type == 'lenb' %}LENB - 바이트 수 기준, 한글/한자는 2바이트, 영문/숫자/공백/특수문자는 1바이트{% else %}LEN - 문자 수 기준, 공백 포함{% endif %})
+- 핵심 메시지 유지: 원본 카피의 핵심 메시지와 전략은 반드시 유지
+- 전략 설명: 각 카피의 전략을 20자 이내로 간결하게 설명
+
+# 길이 계산 예시
+{% if length_limit_type == 'lenb' %}
+- "안녕하세요" = 10바이트 (한글 5자 × 2바이트)
+- "Hello" = 5바이트 (영문 5자 × 1바이트)
+- "신상 20% 할인" = 13바이트 (한글 4자 × 2 + 공백 1 + 숫자 2 + 특수문자 1 + 공백 1 + 한글 2자 × 2)
+{% else %}
+- "안녕하세요" = 5자
+- "Hello" = 5자
+- "신상 20% 할인" = 10자 (공백 포함)
+{% endif %}
+
+# 출력 형식
+```json
+{
+  "adcopies": [
+    {"adcopy": "수정된 카피 내용", "strategy": "카피 전략 (20자 이내)"},
+    {"adcopy": "수정된 카피 내용", "strategy": "카피 전략 (20자 이내)"}
+  ]
+}
+```
+
+중요: 길이 제한을 절대 초과하지 마십시오. 필요시 문구를 과감히 축약하거나 핵심 키워드만 남기십시오.

@@ -1,0 +1,13 @@
+SELECT
+        insurance,
+        pre_imp,
+        pre_click,
+        pre_spend,
+        pre_contract,
+        imp,
+        click,
+        spend,
+        contract,
+        pct_diff_contract AS ins_pct_contract,
+        pct_diff_cps AS ins_pct_cps
+FROM samsungfire_{report_name}_{report_date}_insurance

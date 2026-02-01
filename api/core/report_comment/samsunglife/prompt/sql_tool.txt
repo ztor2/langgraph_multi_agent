@@ -1,0 +1,5 @@
+SELECT {columns}
+FROM samsunglife_{report_type}_{report_date}
+WHERE spend IS NOT NULL 
+   OR month_spend IS NOT NULL
+   OR int_contract_complete IS NOT NULL

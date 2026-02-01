@@ -1,0 +1,99 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([Start]):::first
+	prepare_chat(prepare_chat)
+	classify_task{classify_task}
+	classify_image_task{classify_image_task}
+	text_to_image(text_to_image)
+	image_to_image(image_to_image)
+	multi_image_to_image(multi_image_to_image)
+	image_remove_background(image_remove_background)
+	image_resize(image_resize)
+	image_upscale(image_upscale)
+	pdf_conversion(pdf_conversion)
+	copywriting_validator_1(copywriting_validator_1)
+	copywriting_validator_2(copywriting_validator_2)
+	general_chat(general_chat)
+	general_search_chat(general_search_chat)
+	error_handler(error_handler)
+	send_result(send_result)
+	update_chat_history(update_chat_history)
+	__end__([End]):::last
+	__start__ --> prepare_chat;
+	error_handler --> send_result;
+	prepare_chat --> classify_task;
+	send_result --> update_chat_history;
+	update_chat_history --> __end__;
+	classify_task -.-> general_chat;
+	classify_task -.-> general_search_chat;
+	classify_task -. "TaskType.IMAGE_TASK" .-> classify_image_task;
+	classify_task -.-> pdf_conversion;
+	classify_task -.-> copywriting_validator_1;
+	classify_task -.-> copywriting_validator_2;
+	classify_task -. "TaskType.UNKNOWN" .-> error_handler;
+	classify_image_task -. error .-> error_handler;
+	classify_image_task -.-> text_to_image;
+	classify_image_task -.-> image_to_image;
+	classify_image_task -.-> multi_image_to_image;
+	classify_image_task -.-> image_remove_background;
+	classify_image_task -.-> image_resize;
+	classify_image_task -.-> image_upscale;
+	text_to_image -. error .-> error_handler;
+	text_to_image -. resize .-> image_resize;
+	text_to_image -. continue .-> send_result;
+	image_to_image -. error .-> error_handler;
+	image_to_image -. resize .-> image_resize;
+	image_to_image -. continue .-> send_result;
+	multi_image_to_image -. error .-> error_handler;
+	multi_image_to_image -. resize .-> image_resize;
+	multi_image_to_image -. continue .-> send_result;
+	image_remove_background -. error .-> error_handler;
+	image_remove_background -. resize .-> image_resize;
+	image_remove_background -. continue .-> send_result;
+	image_upscale -. error .-> error_handler;
+	image_upscale -. resize .-> image_resize;
+	image_upscale -. continue .-> send_result;
+	copywriting_validator_1 -. error .-> error_handler;
+	copywriting_validator_1 -. continue .-> send_result;
+	copywriting_validator_2 -. error .-> error_handler;
+	copywriting_validator_2 -. continue .-> send_result;
+	general_chat -. error .-> error_handler;
+	general_chat -. continue .-> send_result;
+	general_search_chat -. error .-> error_handler;
+	general_search_chat -. continue .-> send_result;
+	pdf_conversion -. error .-> error_handler;
+	pdf_conversion -. continue .-> send_result;
+	image_resize -. error .-> error_handler;
+	image_resize -. continue .-> send_result;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill:#fff,color:#333,stroke:none
+	classDef last fill:#fff,color:#333,stroke:none
+	classDef chatGroup fill:#e8f4fd,color:#333,stroke:#1976d2
+	classDef imageGroup fill:#fff3e0,color:#333,stroke:#f57c00
+	classDef docGroup fill:#f3e5f5,color:#333,stroke:#7b1fa2
+	classDef errorGroup fill:#ffebee,color:#b71c1c,stroke:#b71c1c
+	classDef resultGroup fill:#e8f5e9,color:#1b5e20,stroke:#1b5e20
+
+
+	general_chat:::chatGroup
+	general_search_chat:::chatGroup
+	classify_task:::chatGroup
+	prepare_chat:::chatGroup
+	classify_image_task:::imageGroup
+	text_to_image:::imageGroup
+	image_to_image:::imageGroup
+	multi_image_to_image:::imageGroup
+	image_remove_background:::imageGroup
+	image_resize:::imageGroup
+	image_upscale:::imageGroup
+	pdf_conversion:::docGroup
+	copywriting_validator_1:::docGroup
+	copywriting_validator_2:::docGroup
+	error_handler:::errorGroup
+	send_result:::resultGroup
+	update_chat_history:::resultGroup
+

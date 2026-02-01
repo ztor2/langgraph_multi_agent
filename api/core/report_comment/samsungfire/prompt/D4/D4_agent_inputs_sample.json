@@ -1,0 +1,11 @@
+[
+    {
+        "target": "운전자",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    }
+]

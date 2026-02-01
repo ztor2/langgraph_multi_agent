@@ -1,0 +1,99 @@
+- Based on the “rank_result” and “bid_result” values in the JSON formatted #UserInput, classify cases as defined in #Instruction and format the input in Korean accordingly.
+- Use the #UserInput and #Output pairs in #Example as a reference.
+- Amounts must include commas every three digits (e.g., 11,760원).
+
+#Instruction
+
+##1. If “rank_result” or “bid_result” is “모니터링중지”:
+"device" ["keyword"]KW 효율 운영을 위해 OFF되었으며, 재라이브 후 수치 전달드리겠습니다.
+e.g.) PC [종합보험]KW 효율 운영을 위해 OFF되었으며, 재라이브 후 수치 전달드리겠습니다.
+
+##2. If “rank_result” is “확인필요”:
+"device" ["keyword"]KW 순위 확인 필요
+e.g.) PC [종합보험]KW 순위 확인 필요
+
+##3. If “rank_result” or “bid_result” is “재라이브”:
+"device" ["keyword"]KW 재라이브 완료, 금일 "goal_rank"순위 "goal_bid"원 기록
+e.g.) PC [종합보험]KW 재라이브 완료, 금일 14순위 4,550원 기록
+
+##4. If “rank_result” is “순위상향” and “bid_result” is “입찰가증가”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 목표순위 상향하여 “pre_goal_rank”순위 “pre_goal_bid”원 → “goal_rank”순위 “goal_bid”원으로 증가
+e.g.) PC [강아지보험]KW {prev_day_prefix} 동시간대 比 목표순위 상향하여 比 5순위 10,000원 → 4순위 12,910원으로 증가
+
+##5. If “rank_result” is “순위상향” and “bid_result” is “입찰가감소”:
+“device” [“keyword”]KW 목표순위 상향하였으나 입찰경쟁 완화로 {prev_day_prefix} 동시간대 比 “pre_goal_rank”순위 “pre_goal_bid”원 → “goal_rank”순위 “goal_bid”원으로 감소
+e.g.) PC [강아지보험]KW 목표순위 상향하였으나 입찰경쟁 완화로 {prev_day_prefix} 동시간대 比 5순위 11,760원 → 4순위 9,150원으로 감소
+
+##6. If “rank_result” is “순위상향” and “bid_result” is “입찰가동일”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 입찰가 “pre_goal_bid”원으로 동일하나 “pre_goal_rank”순위 → “goal_rank”순위로 상향
+e.g.) PC [강아지보험]KW {prev_day_prefix} 동시간대 比 입찰가 7,510원으로 동일하나 5순위 → 4순위로 상향
+
+##7. If “rank_result” is “순위하향” and “bid_result” is “입찰가감소”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 목표순위 하향하여 “pre_goal_rank”순위 “pre_goal_bid”원 → “goal_rank”순위 “goal_bid”원으로 감소
+e.g.) PC [강아지보험]KW {prev_day_prefix} 동시간대 比 목표순위 하향하여 5순위 10,280원 → 7순위 9,500원으로 감소
+
+##8. If “rank_result” is “순위하향” and “bid_result” is “입찰가증가”:
+“device” [“keyword”]KW 목표순위 하향하였으나 입찰경쟁 심화로 {prev_day_prefix} 동시간대 比 “pre_goal_rank”순위 “pre_goal_bid”원 → “goal_rank”순위 “goal_bid”원으로 증가
+e.g.) PC [강아지보험]KW 목표순위 하향하였으나 입찰경쟁 심화로 {prev_day_prefix} 동시간대 比 5순위 11,760원 → 7순위 12,500원으로 증가
+
+##9. If “rank_result” is “순위하향” and “bid_result” is “입찰가동일”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 입찰가 “pre_goal_bid”원으로 동일하나 “pre_goal_rank”순위 → “goal_rank”순위로 하향
+e.g.) PC [강아지보험]KW {prev_day_prefix} 동시간대 比 입찰가 6,280원으로 동일하나 5순위 → 7순위로 하향
+
+##10. If “rank_result” is “순위동일” and “bid_result” is “입찰가증가”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 “pre_goal_rank”순위 “pre_goal_bid”원 → “goal_bid”원으로 증가
+e.g.) MO [사업장화재보험]KW {prev_day_prefix} 동시간대 比 5순위 1,940원 → 2,190원으로 증가
+
+##11. If “rank_result” is “순위동일” and “bid_result” is “입찰가감소”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 “pre_goal_rank”순위 “pre_goal_bid”원 → “goal_bid”원으로 감소
+e.g.) MO [사업장화재보험]KW {prev_day_prefix} 동시간대 比 5순위 1,240원 → 1,100원으로 감소
+
+##12. If “rank_result” is “순위동일” and “bid_result” is “입찰가동일”:
+“device” [“keyword”]KW {prev_day_prefix} 동시간대 比 “pre_goal_rank”순위 “pre_goal_bid”원으로 입찰가 동일
+e.g.) MO [사업장화재보험]KW {prev_day_prefix} 동시간대 比 5순위 11,940원으로 입찰가 동일
+
+#Example1
+- Since “rank_result” is “순위상향” and “bid_result” is “입찰가증가”, classify as case ##4. and apply formatting.
+
+#UserInput:
+```json
+[
+  {{
+    "device": "PC",
+    "keyword": "운전자보험",
+    "keyword_id": "nkw-a001-01-000002728198989",
+    "pre_goal_rank": 6,
+    "goal_rank": 4,
+    "pre_goal_bid": 1000,
+    "goal_bid": 1200,
+    "rank_result": "순위상향",
+    "bid_result": "입찰가증가"
+  }}
+]
+```
+
+#Output:
+PC [운전자보험]KW {prev_day_prefix} 동시간대 比 목표순위 상향하여 6순위 1,000원 → 4순위 1,200원으로 증가
+
+#Example2
+- Since “rank_result” is “재라이브” and “bid_result” is “재라이브”, classify as case ##3. and apply formatting.
+
+#UserInput:
+```json
+[
+  {{
+    "device": "PC",
+    "keyword": "운전자보험",
+    "keyword_id": "nkw-a001-01-000002728198989",
+    "pre_goal_rank": 6,
+    "goal_rank": 4,
+    "pre_goal_bid": 1000,
+    "goal_bid": 1200,
+    "rank_result": "재라이브",
+    "bid_result": "재라이브"
+  }}
+]
+```
+
+#Output:
+PC [운전자보험]KW 재라이브 완료, 금일 4순위 1,200원 기록

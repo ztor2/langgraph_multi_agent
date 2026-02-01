@@ -1,0 +1,28 @@
+SELECT
+        {depth},
+        diff_imp AS imp,
+        pct_diff_imp AS pct_imp,
+        diff_click AS click,
+        pct_diff_click AS pct_click,
+        diff_spend AS spend,
+        pct_diff_spend AS pct_spend,
+        diff_info AS info,
+        pct_diff_info AS pct_info,
+        diff_plan AS plan,
+        pct_diff_plan AS pct_plan,
+        diff_contract AS contract,
+        pct_diff_contract AS pct_contract,
+        diff_revenue AS revenue,
+        pct_diff_revenue AS pct_revenue,
+        diff_ctr AS ctr,
+        diff_cpc AS cpc,
+        pct_diff_cpc AS pct_cpc,
+        diff_cpa AS cpa,
+        pct_diff_cpa AS pct_cpa,
+        diff_cps AS cps,
+        pct_diff_cps AS pct_cps,
+        diff_plan_cvr AS plan_cvr,
+        diff_contract_cvr AS contract_cvr,
+        diff_roas AS roas
+FROM samsungfire_{report_name}_{report_date}_{depth_suffix}
+WHERE insurance = '{target}';

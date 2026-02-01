@@ -1,0 +1,182 @@
+[
+    {
+        "target": "운전자",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "실손",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "치아",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "주택화재",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "사업장화재",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "암",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "자녀",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "오토바이운전자",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "건강",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "펫",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "반려묘",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "AI맞춤보장",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "스마트유병자간편",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "해외여행",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "해외유학",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "골프",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "수도권지하철지연보험",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "4계절보험",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "365해외여행보험",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    },
+    {
+        "target": "주택화재플랜",
+        "depth": [
+            "insurance",
+            "category",
+            "device",
+            "media"
+        ]
+    }
+]

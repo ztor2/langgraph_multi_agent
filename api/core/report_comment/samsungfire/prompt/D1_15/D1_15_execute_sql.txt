@@ -1,0 +1,98 @@
+- The values for the “device”, “keyword”, “keyword_id” "status" are provided as #UserInput.
+#UserInput example)
+{{
+"device": "MO",
+"keyword": "운전자보험",
+"keyword_id": "nkw-a001-01-000000860503091",
+"status": "TRUE"
+}}
+- Generate an appropriate [PostgreSQL] query for the given #UserInput following the #Instruction below.
+- Use the #UserInput and #Output pairs in #Example as a reference.
+- Ensure that the #Output strictly follows this JSON structure without any modifications.
+- Do not add extra spaces, symbols, or modify the field names.
+
+#Instruction
+
+##1. Exception handling: "모니터링중지"
+- If the “status” value in #UserInput is “OFF”, set both "rank_result" and "bid_result" in the ##Output to "모니터링중지".
+- set pre_cur_rank, cur_rank, pre_cur_bid, cur_bid to null in this case.
+- In this case, return the JSON-formatted result immediately referring to ##7. without performing any SQL queries or comparisons.
+
+##2. Exception handling: “재라이브”
+- If the “status” value in #UserInput is “RE_LIVE”, “rank_result” and “bid_result” MUST be set to “재라이브”.
+- In this case, SQL queries must be executed to retrieve “pre_cur_rank”, “cur_rank”, “pre_cur_bid”, “cur_bid”.
+- Ensure that after retrieving SQL query results, "rank_result" and "bid_result" are explicitly set to "재라이브".
+- This case overrides ##5 and ##6, ensuring that no ranking or bid comparisons are applied.
+- Return only the SQL query results along with “rank_result” and “bid_result” in the JSON-formatted #Output following ##7.
+
+##3. Select table and columns
+Based on #Schema description and the conditions below, select an appropriate table.
+- Always use the 'samsungfire_{report_name}_{report_date}_keyword' table.
+
+##4. SQL query
+If the “status” value in #UserInput is “TRUE”, retrieve all rows where "device", "keyword", and "keyword_id" match the given input values.
+- device, keyword, keyword_id, pre_cur_rank, cur_rank, pre_cur_bid, cur_bid
+SQL query example)
+```sql
+SELECT device, keyword, keyword_id, pre_cur_rank, cur_rank, pre_cur_bid, cur_bid
+FROM samsungfire_{report_name}_{report_date}_keyword
+WHERE device = %(device)s
+AND keyword = %(keyword)s
+AND keyword_id = %(keyword_id)s LIMIT 1;
+```
+
+##5. Compare rank
+Compare “pre_cur_rank” and “cur_rank” to determine “rank_result”.
+- If both “pre_cur_rank” and “cur_rank” are 30 or 100, set “rank_result” as “확인필요”.
+- If “cur_rank” is lower than “pre_cur_rank”, set “rank_result” as “순위상향”.
+- If “cur_rank” is higher than “pre_cur_rank”, set “rank_result” as “순위하향”.
+- If “pre_cur_rank” and “cur_rank” are the same and do not meet the above conditions, set “rank_result” as “순위동일”.
+
+##6. Compare bid
+Compare "pre_cur_bid" and "cur_bid" to determine “bid_result”.
+- If "cur_bid" is higher than "pre_cur_bid", set “bid_result” as  "입찰가증가".
+- If "cur_bid" is lower than "pre_cur_bid", set “bid_result” as  "입찰가감소".
+- If both values are the same, set “bid_result” as  "입찰가동일".
+
+##7. Return the results in the following JSON format, including all input and retrieved values:
+```json
+[
+  {{
+    "device": "<device>",
+    "keyword": "<keyword>",
+    "keyword_id": "<keyword_id>",
+    "pre_cur_rank": "<pre_cur_rank>" | null,
+    "cur_rank": "<cur_rank>" | null,
+    "pre_cur_bid": "<pre_cur_bid>" | null,
+    "cur_bid": "<cur_bid>" | null,
+    "rank_result": "순위상향 | 순위하향 | 순위동일 | 확인필요 | 모니터링중지 | 재라이브",
+    "bid_result": "입찰가증가 | 입찰가감소 | 입찰가동일 | 모니터링중지 | 재라이브"
+  }}
+]
+```
+
+#Schema description
+
+##table list
+- 'samsungfire_{report_name}_{report_date}_keyword'
+
+#Example
+#UserInput:
+PC, 운전자보험, nkw-a001-01-000002728198989, TRUE
+
+#Output:
+```json
+[
+  {{
+    "device": "PC",
+    "keyword": "운전자보험",
+    "keyword_id": "nkw-a001-01-000002728198989",
+    "pre_cur_rank": 10,
+    "cur_rank": 5,
+    "pre_cur_bid": 1000,
+    "cur_bid": 1200,
+    "rank_result": "순위상향",
+    "bid_result": "입찰가증가"
+  }}
+]
+```

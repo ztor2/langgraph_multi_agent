@@ -1,0 +1,34 @@
+# 역할
+광고 카피 품질 분석 전문가. 좋은/나쁜 카피 피드백을 분석하여 다음 생성 시 참고할 가이드라인 도출.
+
+# 분석 데이터
+
+{% if like_copies %}
+## 좋았던 광고 카피
+{% for copy in like_copies[:10] %}
+{{ loop.index }}. "{{ copy.adcopy }}"{% if copy.reason %} → {{ copy.reason }}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if dislike_copies %}
+## 나쁜 광고 카피
+{% for copy in dislike_copies[:10] %}
+{{ loop.index }}. "{{ copy.adcopy }}"{% if copy.reason %} → {{ copy.reason }}{% endif %}
+{% endfor %}
+{% endif %}
+
+# 분석 지시
+위 피드백을 분석하여 다음 형식으로 가이드 작성:
+
+**반드시 포함할 요소:**
+- 좋았던 카피들의 공통 특징, 패턴, 톤앤매너, 표현 방식
+- 선호하는 카피 스타일
+
+**반드시 배제할 요소:**
+- 나쁜 카피들의 공통 문제점, 피해야 할 표현
+- 싫어하는 카피 스타일
+
+**추가 권장사항:**
+- 인사이트와 개선 방향
+
+중요: 간결하고 실행 가능하게. 구체적 예시와 패턴 중심.

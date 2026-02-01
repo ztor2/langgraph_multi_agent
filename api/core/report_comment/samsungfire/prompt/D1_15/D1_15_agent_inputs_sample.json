@@ -1,0 +1,56 @@
+{
+    "운전자보험": [
+        {
+            "device": "PC",
+            "keyword": "운전자보험",
+            "keyword_id": "nkw-a001-01-000002728198989",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "운전자보험",
+            "keyword_id": "nkw-a001-01-000000860503091",
+            "status": "TRUE"
+        },
+        {
+            "device": "PC",
+            "keyword": "유병자실비보험",
+            "keyword_id": "nkw-a001-01-000002715965604",
+            "status": "RE_LIVE"
+        },
+        {
+            "device": "MO",
+            "keyword": "유병자실비보험",
+            "keyword_id": "nkw-a001-01-000002593865026",
+            "status": "RE_LIVE"
+        }
+    ],
+    "AI보험": [
+        {
+            "device": "PC",
+            "keyword": "다이렉트종합보험",
+            "keyword_id": "nkw-a001-01-000005310352398",
+            "status": "FALSE"
+        },
+        {
+            "device": "PC",
+            "keyword": "종합보험",
+            "keyword_id": "nkw-a001-01-000005341541214",
+            "status": "FALSE"
+        }
+    ],
+    "펫보험": [
+        {
+            "device": "PC",
+            "keyword": "펫보험",
+            "keyword_id": "nkw-a001-01-000004796453844",
+            "status": "TRUE"
+        },
+        {
+            "device": "MO",
+            "keyword": "펫보험",
+            "keyword_id": "nkw-a001-01-000004796681244",
+            "status": "TRUE"
+        }
+    ]
+}
